@@ -60,6 +60,22 @@ def build_qlora_model(
 
 
 def prompt(model, tokenizer, input_text: str, max_new_tokens: int = 40, device: str = "cuda:0"):
+    # TODO: Rewrite this function using the huggingface pipeline class.
+    # Example:
+    # pipeline = pipeline(
+    #     "text-generation",
+    #     model=model_4bit,
+    #     tokenizer=tokenizer,
+    #     use_cache=True,
+    #     device_map="auto",
+    #     max_length=296,
+    #     do_sample=True,
+    #     top_k=10,
+    #     num_return_sequences=1,
+    #     eos_token_id=tokenizer.eos_token_id,
+    #     pad_token_id=tokenizer.eos_token_id,
+    # )
+
     tokenizer.return_token_type_ids = False
 
     inputs = tokenizer(input_text, return_tensors="pt").to(device)
