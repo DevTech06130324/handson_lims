@@ -1,9 +1,7 @@
-# Running artifacts
 model_cache/*
 results/*
 output/*
 logs/*
-.ruff_cache/
-
-# Datasets
+.ruff_cache/*
 dataset/*
+__pycache__/**
